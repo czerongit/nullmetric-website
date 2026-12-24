@@ -124,6 +124,9 @@ def build(output: Path = DIST, content: Path = CONTENT, *, preview: bool = False
     for name in ASSETS:
         shutil.copyfile(STATIC / "assets" / name, output / "assets" / name)
     shutil.copyfile(STATIC / "index.html", output / "index.html")
+    # Match the GitHub Pages custom-domain setting in production builds.
+    if not preview and (STATIC / "CNAME").is_file():
+        shutil.copyfile(STATIC / "CNAME", output / "CNAME")
     (output / "opinions").mkdir()
     (output / "opinions" / "index.html").write_text(archive(posts, preview), encoding="utf-8")
     for post in posts:

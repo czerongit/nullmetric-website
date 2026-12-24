@@ -46,7 +46,7 @@ That example goes nowhere until an actual post is authorized. The build publishe
 ## GitHub Pages
 
 - Source code and approved Markdown opinions live on `main`.
-- GitHub Pages publishes the root of the `gh-pages` branch, containing only generated public HTML, CSS, JavaScript and website assets. The `.nojekyll` file disables Jekyll processing.
+- GitHub Pages publishes the root of the `gh-pages` branch, containing only generated public HTML, CSS, JavaScript and website assets. The `.nojekyll` file disables Jekyll processing. The `static/CNAME` file preserves the configured custom domain (nullmetric.com) in every production build; preview builds do not include it.
 - To prepare an approved update, activate the virtual environment, run tests, and commit the reviewed source files on main. Then run `scripts/prepare-pages.sh` to build the public site and make a **local-only** gh-pages commit. Review the generated output and push only main and gh-pages when publication is intended. No push is performed by the script.
 - A custom GitHub Actions workflow is available as `deploy/pages.yml.example` for later activation if explicitly desired. The current branch-based deployment needs no account-wide workflow permission.
 - Configure the custom domain in the repository's Pages settings only after confirming ownership and reviewing the web DNS changes. Preserve unrelated records.

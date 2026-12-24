@@ -16,6 +16,7 @@ cd "$root/dist"
 # Stage generated public paths only; never stage source, demos, or private work.
 git --git-dir="$gitdir" --work-tree="$root/dist" read-tree --empty
 git --git-dir="$gitdir" --work-tree="$root/dist" add -f -- .nojekyll index.html assets opinions
+if [ -f CNAME ]; then git --git-dir="$gitdir" --work-tree="$root/dist" add -f -- CNAME; fi
 tree="$(git --git-dir="$gitdir" write-tree)"
 unset GIT_INDEX_FILE
 cd "$root"

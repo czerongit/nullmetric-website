@@ -41,6 +41,7 @@ class BuildTest(unittest.TestCase):
         build(self.output, self.content)
         self.assertIn("No opinions published yet.", (self.output/"opinions/index.html").read_text())
         self.assertTrue((self.output/"assets/null-metric-mark.png").is_file())
+        self.assertEqual("nullmetric.com", (self.output/"CNAME").read_text().strip())
         self.verify_local_links()
 
     def test_publish_markdown_order_paths_and_escaping(self):
@@ -61,6 +62,7 @@ class BuildTest(unittest.TestCase):
         build(self.output, self.content, preview=True)
         listing = (self.output/"opinions/index.html").read_text()
         self.assertIn("Preview examples · not published", listing)
+        self.assertFalse((self.output/"CNAME").exists())
         self.assertEqual(3, len(list((self.output/"opinions").glob("*/index.html"))))
         self.assertIn("theme-toggle", listing)
         self.assertIn('data-editorial-theme="dark"', listing)
