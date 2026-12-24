@@ -1,0 +1,10 @@
+.venv/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+drafts/
+
+/preview-dist/
+
+/demo-opinions/
